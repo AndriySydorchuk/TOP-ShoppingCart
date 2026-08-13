@@ -1,6 +1,9 @@
 .hero {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: 89vh;
   background-image:
-     linear-gradient(
+    linear-gradient(
       to right,
       rgba(255, 255, 255, 1) 0%,
       rgba(255, 255, 255, 0.8) 30%,
@@ -12,34 +15,58 @@
       rgba(255, 255, 255, 0.8) 0%,
       rgba(255, 255, 255, 0) 45%
     ),
-    url("https://lh3.googleusercontent.com/aida-public/AB6AXuAhsOjxScT5wBiHabQ01lCZhj1gaGaY4XUWYGWgW00OBzxGYcGza9YSSuhAlualfW_Km9PNugQ7ijzmcEZV3Eab9Uu78OhvcGT7V6JVknPbLshVepPjYRviNFXnEXMq5kfcEVmc0ZUKYXQmkyAIVEp4GY2xyqgkqWqIjXaksV6W63HRz7KO6nY907vVxDsYQXFgvzE0O-TJOBSI6pHfNGO17PH5AHwu0s6qJLBVJ5bpsJw6SC5Iqe3KUA");
+    url("../../assets/hero.jpg");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin: 0 -2rem;
-  padding: 0 2rem;
+  align-items: center;
 }
 
 .heroContent {
-  max-width: 35vw;
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--margin-desktop);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--gutter);
+}
+
+.title {
+  font-size: 72px;
+  font-weight: bold;
+  max-width: 40%;
+  line-height: 80px;
+  color: var(--on-surface);
+}
+
+.text {
+  max-width: 40%;
+  composes: bodyLg from "../../styles/typography.module.css";
+  color: var(--on-surface-variant);
+}
+
+.shopLink {
+  text-decoration: none;
+  max-width: max-content;
 }
 
 .shopBtn {
+  background-color: var(--primary-container);
+  padding: 1rem 2rem;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background-color: #4f46e5;
-  color: #fff;
-  border: none;
-  border-radius: 0.25rem;
-  max-width: max-content;
+  composes: roundedDf from "../../styles/rounded.module.css";
+  border: 0;
+  gap: var(--base);
+  composes: labelSm from "../../styles/typography.module.css";
+  color: var(--on-primary);
   cursor: pointer;
+  transition: transform .2s ease-in-out;
+  will-change: transform;
 }
 
+.shopBtn:hover {
+  transform: scale(1.1);
+}

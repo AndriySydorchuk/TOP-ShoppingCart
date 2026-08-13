@@ -2,10 +2,10 @@ import { NavLink } from "react-router";
 import { ShoppingCart } from "lucide-react";
 import styles from "./Header.module.css";
 
-function Header() {
+function Header({ cart }) {
   return (
     <header className={styles.header}>
-      <h1>Shopping Cart</h1>
+      <h1 className={styles.title}>Shopping Cart</h1>
 
       <nav className={styles.nav}>
         <div className={styles.navLinks}>
@@ -26,8 +26,11 @@ function Header() {
             Shop
           </NavLink>
         </div>
-        <NavLink to="/cart">
+        <NavLink to="/cart" className={styles.cartLink}>
           <ShoppingCart />
+          {cart?.length > 0 && (
+            <span className={styles.cartCount}>{cart.length}</span>
+          )}
         </NavLink>
       </nav>
     </header>

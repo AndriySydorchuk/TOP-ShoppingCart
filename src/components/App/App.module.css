@@ -1,6 +1,5 @@
 .container {
-  padding: 1rem 2rem;
-  min-height: 100vh;
-  display: grid;
-  grid-template-rows: auto 90vh auto;
+  width: 100%;
+  max-width: var(--container-max);
+  padding: 0 var(--margin-desktop);
 }

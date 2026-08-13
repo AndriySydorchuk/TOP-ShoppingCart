@@ -1,6 +1,7 @@
 import styles from "./Categories.module.css";
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
+import { categoryCaptions } from "../../utils/data";
 
 function useCategories() {
   const [categories, setCategories] = useState(null);
@@ -30,8 +31,8 @@ function Categories() {
   if (error) return <p>{error.message}</p>;
 
   return (
-    <section>
-      <h3>Featured Categories</h3>
+    <section className={styles.section}>
+      <h3 className={styles.title}>Featured Categories</h3>
       <div className={styles.grid}>
         {categories.map((category) => {
           return (
@@ -44,7 +45,12 @@ function Categories() {
                 src={`../src/assets/${category}.jpg`}
                 className={styles.cardImg}
               />
-              <p className={styles.cardText}>{category}</p>
+              <div className={styles.cardText}>
+                <p className={styles.cardTitle}>{category}</p>
+                <p className={styles.cardCaption}>
+                  {categoryCaptions[category]}
+                </p>
+              </div>
             </Link>
           );
         })}

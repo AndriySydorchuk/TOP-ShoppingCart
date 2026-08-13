@@ -1,0 +1,23 @@
+.roundedSm {
+  border-radius: 0.25rem;
+}
+
+.roundedDf {
+  border-radius: 0.5rem;
+}
+
+.roundedMd {
+  border-radius: 0.75rem;
+}
+
+.roundedLg {
+  border-radius: 1rem;
+}
+
+.roundedXl {
+  border-radius: 1.5rem;
+}
+
+.roundedFull {
+  border-radius: 9999px;
+}

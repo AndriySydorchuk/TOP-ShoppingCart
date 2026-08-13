@@ -6,13 +6,13 @@ function Hero() {
   return (
     <section className={styles.hero}>
       <div className={styles.heroContent}>
-        <h2>Elevate Your Everyday</h2>
-        <p>
+        <h2 className={styles.title}>Elevate Your Everyday</h2>
+        <p className={styles.text}>
           Discover our curated collection of premium essentials designed to
           seamlessly integrate into your modern lifestyle. Uncompromising
           quality meets timeless design.
         </p>
-        <Link to="/shop">
+        <Link to="/shop" className={styles.shopLink}>
           <button className={styles.shopBtn}>
             Shop Now
             <ArrowRight />

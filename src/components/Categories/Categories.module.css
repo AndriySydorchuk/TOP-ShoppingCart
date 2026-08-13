@@ -1,14 +1,24 @@
+.section {
+  margin: var(--stack-lg) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+}
+
+.title {
+  composes: headlineMd from "../../styles/typography.module.css";
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  margin-top: 1rem;
-  gap: 1rem;
+  gap: var(--gutter);
 }
 
 .card {
   position: relative;
   overflow: hidden;
-  border-radius: 1rem;
+  composes: roundedXl from "../../styles/rounded.module.css";
 }
 
 .card::after {
@@ -25,15 +35,34 @@
 }
 
 .cardImg {
-  border-radius: 1rem;  
+  transition: transform .4s ease-in-out;
 }
 
 .cardText {
   position: absolute;
   z-index: 1;
-  bottom: 1rem;
-  left: 50%;
-  transform: translateX(-50%);
+  bottom: var(--stack-sm);
+  left: 20px;
   color: #fff;
   text-transform: capitalize;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cardTitle {
+  composes: headlineMd from "../../styles/typography.module.css";
+}
+
+.cardCaption {
+  opacity: 0;
+  transition: opacity .2s ease-in-out;
+}
+
+.card:hover .cardImg {
+  transform: scale(1.1);
+}
+
+.card:hover .cardCaption {
+  opacity: 1;
 }

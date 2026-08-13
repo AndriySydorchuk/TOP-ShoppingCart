@@ -1,14 +1,57 @@
-.benefits {
-  display: flex;
-  justify-content: space-between;
-  gap: 2rem;
-  margin-top: 2rem;
+.section {
+  background-color: var(--surface-container-lowest);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-bottom: var(--stack-lg);
+  padding: 0 auto;
+  border: 1px solid var(--surface-container-low);
 }
 
-.benefit {
+.content {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  padding: var(--stack-lg);
+}
+
+.card {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 1rem;
+  composes: roundedXl from "../../styles/rounded.module.css";
+  padding: var(--stack-sm);
+}
+
+.card:hover {
+  background-color: var(--surface-bright);
+}
+
+.iconWrapper {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--secondary-container);
+  composes: roundedFull from "../../styles/rounded.module.css";
+  margin-bottom: var(--stack-sm);
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  color: var(--on-secondary-container);
+}
+
+.title {
+  color: var(--on-surface);
+  composes: headlineMd from "../../styles/typography.module.css";
+}
+
+.text {
+  color: var(--on-surface-variant);
+  composes: bodyMd from "../../styles/typography.module.css";
 }

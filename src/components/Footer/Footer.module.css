@@ -1,9 +1,56 @@
-.footer {
+.footer {  
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: 0 auto;
+  outline: 1px solid var(--surface-container-high);
+  background-color: var(--surface-container-lowest);
+}
+
+.content {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--stack-lg);
+}
+
+.title {
+  color: var(--primary);
+  composes: displayLgMobile from "../../styles/typography.module.css";
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.copyright {
+  color: var(--on-surface-variant);
+  composes: bodyMd from "../../styles/typography.module.css";
+}
+
+.contactTitle {
+  color: var(--on-surface);
+  text-transform: uppercase;
+  margin-bottom: var(--margin-mobile);
+  composes: labelSm from "../../styles/typography.module.css";
 }
 
 .footerLink {
   display: flex;
-  gap: 1rem;
+  align-items: center;
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  gap: var(--base);
+  margin-bottom: var(--base);
+}
+
+.mailText {
+  transition: color .2s ease-in-out;
+}
+
+.mailText:hover {
+  color: var(--primary);
 }

@@ -2,23 +2,68 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   align-items: center;
+  margin: var(--stack-sm) 0;
+}
+
+.title {
+  composes: displayLg from "../../styles/typography.module.css";
+  color: var(--primary);
+  user-select: none;
 }
 
 .nav {
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
 }
 
 .navLinks {
   display: flex;
-  gap: 1rem;
+  gap: var(--gutter);
 }
 
 .navLink {
-  color: #000;
+  text-decoration: none;
+  color: var(--on-surface-variant);
+  transition: transform .2s ease-in-out, color .2s ease-in-out;
 }
 
-.navLink.active {
-  color: #4f46e5;
+.navLink:hover {
+  transform: scale(1.1);
+  color: var(--primary);
+}
+
+.active {
+  composes: bodyMd from "../../styles/typography.module.css";
+  color: var(--primary);
+  font-weight: bold;
+  position: relative;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.cartLink {
+  position: relative;
+  color: var(--on-surface);
+  transition: transform .2s ease-in-out, color .2s ease-in-out;
+}
+
+.cartLink:hover {
+  transform: scale(1.1);
+  color: var(--primary);
+}
+
+.cartCount {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  composes: roundedFull from "../../styles/rounded.module.css";
+  font-size: 10px;
+  font-weight: bold;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
