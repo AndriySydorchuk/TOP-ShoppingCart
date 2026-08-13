@@ -1,4 +1,5 @@
 import Root from "../components/Root";
+import App from "../components/App/App";
 
 export const routes = [
   {
@@ -6,6 +7,7 @@ export const routes = [
     children: [
       {
         path: "/",
+        element: <App />,
       },
     ],
   },
