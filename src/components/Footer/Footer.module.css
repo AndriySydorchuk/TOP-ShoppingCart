@@ -54,3 +54,105 @@
 .mailText:hover {
   color: var(--primary);
 }
+
+.navContainer {
+  width: 100vw;
+  margin-left: calc(60% - 50vw);
+  padding: 0 auto;
+  display: none;
+}
+
+.nav {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: var(--stack-lg) auto 0;
+  padding: 0 var(--margin-desktop);
+  display: flex;
+  justify-content: space-around;
+  outline: 1px solid var(--surface-container-high);
+}
+
+.navLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--on-secondary-container);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.active {
+  background-color: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: .25rem 1rem;
+  composes: roundedFull from "../../styles/rounded.module.css";
+}
+
+.cartLink {
+  position: relative;
+  color: var(--on-surface);
+  transition: transform .2s ease-in-out, color .2s ease-in-out;
+}
+
+.cartLink:hover {
+  transform: scale(1.1);
+  color: var(--primary);
+}
+
+.cartCount {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background-color: var(--primary);
+  color: var(--on-primary);
+  composes: roundedFull from "../../styles/rounded.module.css";
+  font-size: 10px;
+  font-weight: bold;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1100px) {
+  .content {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 800px) {
+  .content {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 0;
+  }
+
+  .info {
+    text-align: center;
+    margin-bottom: var(--stack-lg);
+    gap: var(--base);
+  }
+
+  .contactTitle {
+    text-align: center;
+  }
+
+  .navContainer {
+    display: block;
+  }
+
+  .nav {
+    padding: var(--stack-sm) 0;
+  }
+
+  .cartCount {
+    color: var(--primary);
+    width: 12px;
+    height: 12px;
+    top: -2px;
+  }
+}

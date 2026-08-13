@@ -1,7 +1,15 @@
 import styles from "./Footer.module.css";
-import { Mail, Phone, MapPin } from "lucide-react";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  House,
+  ShoppingBag,
+  ShoppingCart,
+} from "lucide-react";
+import { NavLink } from "react-router";
 
-function Footer() {
+function Footer({ cart }) {
   return (
     <footer className={styles.footer}>
       <div className={styles.content}>
@@ -28,6 +36,42 @@ function Footer() {
             <MapPin />
             123 Design St, Barcelona
           </a>
+        </div>
+
+        <div className={styles.navContainer}>
+          <nav className={styles.nav}>
+            <NavLink
+              to="/"
+              className={({ isActive }) =>
+                `${styles.navLink} ${isActive ? styles.active : ""}`
+              }
+            >
+              <House />
+              Home
+            </NavLink>
+            <NavLink
+              to="/shop"
+              className={({ isActive }) =>
+                `${styles.navLink} ${isActive ? styles.active : ""}`
+              }
+            >
+              <ShoppingBag />
+              Shop
+            </NavLink>
+
+            <NavLink
+              to="/cart"
+              className={({ isActive }) =>
+                `${styles.navLink} ${styles.cartLink} ${isActive ? styles.active : ""}`
+              }
+            >
+              <ShoppingCart />
+              Cart
+              {cart?.length > 0 && (
+                <span className={styles.cartCount}>{cart.length}</span>
+              )}
+            </NavLink>
+          </nav>
         </div>
       </div>
     </footer>

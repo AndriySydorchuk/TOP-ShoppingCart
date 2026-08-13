@@ -55,3 +55,29 @@
   color: var(--on-surface-variant);
   composes: bodyMd from "../../styles/typography.module.css";
 }
+
+@media (max-width: 1100px) {
+  .content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: var(--gutter);
+  }
+
+  .text {
+    max-width: 70%;
+  }
+}
+
+@media (max-width: 1100px) {
+  .title {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 400px) {
+  .content {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 1fr);
+  }
+}
