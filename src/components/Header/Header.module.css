@@ -46,15 +46,6 @@
   color: var(--primary);
 }
 
-.active {
-  composes: bodyMd from "../../styles/typography.module.css";
-  color: var(--primary);
-  font-weight: bold;
-  position: relative;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
 .cartLink {
   position: relative;
   color: var(--on-surface);
@@ -80,6 +71,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.active {
+  composes: bodyMd from "../../styles/typography.module.css";
+  color: var(--primary);
+  font-weight: bold;
+  position: relative;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .burgerMenuBtn {

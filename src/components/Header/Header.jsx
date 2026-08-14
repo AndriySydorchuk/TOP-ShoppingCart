@@ -64,7 +64,12 @@ function Header({ cart }) {
             Shop
           </NavLink>
         </div>
-        <NavLink to="/cart" className={styles.cartLink}>
+        <NavLink
+          to="/cart"
+          className={({ isActive }) =>
+            `${styles.navLink} ${styles.cartLink} ${isActive ? styles.active : ""}`
+          }
+        >
           <ShoppingCart />
           {cart?.length > 0 && (
             <span className={styles.cartCount}>{cart.length}</span>
