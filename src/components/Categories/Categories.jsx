@@ -2,6 +2,7 @@ import styles from "./Categories.module.css";
 import { useState, useEffect } from "react";
 import { Link } from "react-router";
 import { categoryCaptions } from "../../utils/data";
+import { ChevronRight } from "lucide-react";
 
 function useCategories() {
   const [categories, setCategories] = useState(null);
@@ -32,7 +33,13 @@ function Categories() {
 
   return (
     <section className={styles.section}>
-      <h3 className={styles.title}>Featured Categories</h3>
+      <div className={styles.titleContainer}>
+        <h3 className={styles.title}>Featured Categories</h3>
+        <Link to="/shop" className={styles.viewAllLink}>
+          View All
+          <ChevronRight />
+        </Link>
+      </div>
       <div className={styles.grid}>
         {categories.map((category) => {
           return (

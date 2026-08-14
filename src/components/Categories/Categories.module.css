@@ -5,8 +5,29 @@
   gap: var(--gutter);
 }
 
+.titleContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .title {
   composes: headlineMd from "../../styles/typography.module.css";
+}
+
+.viewAllLink {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  composes: labelSm from "../../styles/typography.module.css";
+  color: var(--primary);
+  transition: transform .2s ease-in-out;
+  will-change: transform;
+}
+
+.viewAllLink:hover {
+  transform: scale(1.05);
 }
 
 .grid {
@@ -90,5 +111,19 @@
      font-size: 16px;
     font-weight: 400;
     line-height: 24px;
+  }
+}
+
+@media (max-width: 400px) {
+  .section {
+    position: relative;
+    padding-bottom: var(--stack-lg);
+  }
+
+  .viewAllLink {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
   }
 }
