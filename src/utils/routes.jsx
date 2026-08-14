@@ -1,6 +1,7 @@
 import Root from "../components/Root";
 import App from "../components/App/App";
 import Home from "../components/Home/Home";
+import Shop from "../components/Shop/Shop";
 
 export const routes = [
   {
@@ -13,6 +14,10 @@ export const routes = [
           {
             index: true,
             element: <Home />,
+          },
+          {
+            path: "/shop",
+            element: <Shop />,
           },
         ],
       },

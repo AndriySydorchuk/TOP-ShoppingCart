@@ -1,0 +1,34 @@
+.hero {
+  margin: var(--stack-lg) 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.title {
+  composes: displayLg from "../../styles/typography.module.css";
+  color: var(--on-surface);
+  margin-bottom: var(--base);
+  text-align: center;
+}
+
+.text {
+  composes: bodyLg from "../../styles/typography.module.css";
+  color: var(--on-surface-variant);
+  max-width: 60%;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    letter-spacing: -0.01em;
+  }
+
+  .text {
+    max-width: 100%;
+  }
+}

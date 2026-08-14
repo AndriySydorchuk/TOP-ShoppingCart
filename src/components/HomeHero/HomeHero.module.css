@@ -117,6 +117,7 @@
 @media (max-width: 600px) {
   .heroContent {
     align-items: center;
+    text-align: center;
   }
 
   .title {

@@ -133,6 +133,7 @@
   .header {
     display: flex;
     justify-content: space-between;
+    padding: var(--stack-sm) var(--stack-md);
   }
 
   h1.title {
