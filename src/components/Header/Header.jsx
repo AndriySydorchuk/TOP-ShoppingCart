@@ -2,20 +2,32 @@ import { NavLink } from "react-router";
 import { ShoppingCart, Menu } from "lucide-react";
 import styles from "./Header.module.css";
 
+import { useState } from "react";
+
 function Header({ cart }) {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <header className={styles.header}>
       <nav>
-        <NavLink className={styles.burgerMenuIcon} id="burger-menu-link">
+        <button
+          className={styles.burgerMenuBtn}
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          aria-label="Toggle menu"
+          aria-expanded={isMenuOpen}
+        >
           <Menu />
-        </NavLink>
+        </button>
 
-        <div className={styles.burgerMenu} id="burger-menu">
+        <div
+          className={`${styles.burgerMenu} ${isMenuOpen ? styles.burgerMenuOpen : ""}`}
+        >
           <NavLink
             to="/"
             className={({ isActive }) =>
               `${styles.navLink} ${isActive ? styles.active : ""}`
             }
+            onClick={() => setIsMenuOpen(false)}
           >
             Home
           </NavLink>
@@ -24,6 +36,7 @@ function Header({ cart }) {
             className={({ isActive }) =>
               `${styles.navLink} ${isActive ? styles.active : ""}`
             }
+            onClick={() => setIsMenuOpen(false)}
           >
             Shop
           </NavLink>

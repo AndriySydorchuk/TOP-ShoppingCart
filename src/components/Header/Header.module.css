@@ -68,12 +68,14 @@
   justify-content: center;
 }
 
-.burgerMenuIcon {
+.burgerMenuBtn {
   display: none;
+  background-color: transparent;
+  border: 0;
   transition: transform .2s ease-in-out, color .2s ease-in-out;
 }
 
-.burgerMenuIcon:hover {
+.burgerMenuBtn:hover {
   transform: scale(1.1);
   color: var(--primary);
 }
@@ -82,14 +84,19 @@
   position: absolute;
   top: 0;
   left: 0;
-  display: flex;
+
+  display: none;
   flex-direction: column;
   gap: var(--gutter);
+
   background-color: var(--primary);
-  display: none;
   padding: var(--gutter);
-  border-bottom-right-radius: .5rem;
+  border-bottom-right-radius: 0.5rem;
   z-index: 3;
+}
+
+.burgerMenuOpen {
+  display: flex;
 }
 
 .burgerMenu .navLink {
@@ -126,7 +133,7 @@
     display: none;
   }
 
-  .burgerMenuIcon {
+  .burgerMenuBtn {
     display: block;
   }
 
