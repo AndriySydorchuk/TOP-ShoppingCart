@@ -1,0 +1,95 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: var(--gutter);
+}
+
+.iconWrapper {
+  padding: 2rem;
+  background-color: var(--surface-container-low);
+  composes: roundedFull from "../../styles/rounded.module.css";
+}
+
+.icon {
+  color: var(--primary);
+  width: 54px;
+  height: 54px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+}
+
+.text {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  color: var(--on-surface-variant);
+  max-width: 50%;
+  text-align: center;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  gap: var(--base);
+  padding: 1rem 2rem;
+  background-color: var(--primary-container);
+  color: var(--on-primary);
+  border: 0;
+  cursor: pointer;
+  composes: roundedDf from "../../styles/rounded.module.css";
+  composes: labelSm from "../../styles/typography.module.css";
+  transition: transform .2s ease-in-out;
+  will-change: transform;
+}
+
+.btn:hover {
+  transform: scale(1.1);
+}
+
+@media (max-width: 800px) {
+  .iconWrapper {
+    padding: 1.5rem;
+  }
+
+  .icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .title {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+    letter-spacing: -0.01em;
+  }
+  
+  .text {
+    max-width: 100%;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+  }
+
+  .btn {
+    padding: .75rem 1.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .btn {
+    padding: .5rem .75rem;
+    font-size: 12px;
+  }
+}

@@ -75,6 +75,12 @@
   }
 }
 
+@media (max-width: 500px) {
+  .content {
+    padding: var(--stack-sm);
+  }
+}
+
 @media (max-width: 400px) {
   .content {
     grid-template-columns: 1fr;

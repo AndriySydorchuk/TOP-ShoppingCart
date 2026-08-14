@@ -1,0 +1,157 @@
+.card {
+  display: flex;
+  gap: calc(var(--gutter) * 2);
+  background-color: var(--surface-container-lowest);
+  box-shadow: 0 4px 20px 0 #0f172a31;
+  composes: roundedMd from "../../styles/rounded.module.css";
+  padding: var(--stack-md);
+  max-height: min-content;
+}
+
+.img {
+  max-height: 200px;
+  transition: transform .3s ease-in-out;
+}
+
+.card:hover .img {
+  transform: scale(1.05);
+}
+
+.info {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  gap: calc(var(--gutter) * 2);
+}
+
+.infoMain {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base)*2);
+}
+
+.title {
+  color: var(--on-surface);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+}
+
+.description {
+  color: var(--on-surface-variant);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.price {
+  align-self: center;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--base)*2);
+  margin-top: auto;
+}
+
+.countBox {
+  display: flex;
+  max-width: 30%;
+  background-color: var(--background);
+  composes: roundedDf from "../../styles/rounded.module.css";
+  outline: 1px solid var(--outline-variant);
+}
+
+.countInput {
+  width: 100%;
+  border: 0;
+  text-align: center;
+  background-color: transparent;
+  padding: .5rem 0;
+}
+
+.countDecreaseBtn,
+.countIncreaseBtn {
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+  padding: 0 1rem;
+  composes: roundedDf from "../../styles/rounded.module.css";
+  transition: background-color .1s ease-in-out, color .1s ease-in-out;
+}
+
+.countDecreaseBtn {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.countIncreaseBtn {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.countDecreaseBtn:hover {
+  background-color: var(--error);
+  color: var(--on-error);
+}
+
+.countIncreaseBtn:hover {
+  background-color: #008000;
+  color: var(--on-error);
+}
+
+.removeBtn {
+  composes: bodyMd from "../../styles/typography.module.css";
+  font-weight: bold;
+  border: 0;
+  background-color: transparent;
+  color: var(--error);
+  cursor: pointer;
+  transition: transform .3s ease-in-out, text-decoration .2s ease-in-out;
+}
+
+.removeBtn:hover {
+  transform: scale(1.1);
+  text-decoration: underline;
+}
+
+@media (max-width: 1300px) {
+  .countBox {
+    max-width: max-content;
+  }
+
+  .countInput {
+    width: 3ch;
+  }
+}
+
+@media (max-width: 800px) {
+  .card {
+    flex-direction: column;
+    gap: var(--gutter);
+  }
+
+  .img {
+    object-fit: contain;
+  }
+
+  .info {
+    flex-direction: column;
+    gap: var(--gutter);
+  }
+
+  .price {
+    align-self: flex-end;
+  }
+
+  .actions {
+    justify-content: space-between;
+  }
+}

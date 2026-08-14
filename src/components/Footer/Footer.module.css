@@ -82,6 +82,12 @@
   font-size: 12px;
 }
 
+.cartLink {
+  position: relative;
+  color: var(--on-surface);
+  transition: transform .2s ease-in-out, color .2s ease-in-out;
+}
+
 .active {
   background-color: var(--primary-container);
   color: var(--on-primary-container);
@@ -89,11 +95,6 @@
   composes: roundedFull from "../../styles/rounded.module.css";
 }
 
-.cartLink {
-  position: relative;
-  color: var(--on-surface);
-  transition: transform .2s ease-in-out, color .2s ease-in-out;
-}
 
 .cartLink:hover {
   transform: scale(1.1);

@@ -6,6 +6,7 @@
   width: 100vw;
   margin-left: calc(50% - 50vw);
   padding: var(--stack-sm) var(--stack-lg);
+  background-color: var(--surface);
 }
 
 .header::after {

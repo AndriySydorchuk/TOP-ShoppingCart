@@ -1,0 +1,26 @@
+.container {
+  display: flex;
+  gap: var(--gutter);
+  margin-left: calc(50% - 50vw);
+  width: 100vw;
+}
+
+.cards {
+  width: 100%;
+  padding: 0 var(--stack-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter);
+}
+
+@media (max-width: 1200px) {
+  .container {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 500px) {
+  .cards {
+    padding: 0 var(--stack-sm);
+  }
+}
