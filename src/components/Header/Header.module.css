@@ -2,7 +2,20 @@
   display: grid;
   grid-template-columns: auto 1fr 1fr;
   align-items: center;
-  margin: var(--stack-sm) 0;
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding: var(--stack-sm) var(--stack-lg);
+}
+
+.header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--surface-container-high);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
 }
 
 .title {
