@@ -126,6 +126,7 @@
   .text {
     max-width: 100%;
     margin-bottom: var(--stack-md);
+    text-align: center;
   }
 }
 
