@@ -1,4 +1,4 @@
-import styles from "./Hero.module.css";
+import styles from "./HomeHero.module.css";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 
