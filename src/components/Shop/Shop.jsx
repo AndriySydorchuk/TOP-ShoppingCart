@@ -1,11 +1,11 @@
 import ShopHero from "../ShopHero/ShopHero";
-import ShopProducts from "../ShopProducts/ShopProducts";
+import { Outlet } from "react-router";
 
 function Shop() {
   return (
     <section>
       <ShopHero />
-      <ShopProducts />
+      <Outlet />
     </section>
   );
 }

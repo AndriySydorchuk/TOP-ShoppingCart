@@ -2,6 +2,7 @@ import ShopCard from "../ShopCard/ShopCard";
 import styles from "./ShopProducts.module.css";
 import { useState, useEffect } from "react";
 import ShopFilter from "../ShopFilter/ShopFilter";
+import { useParams } from "react-router";
 
 function useProducts() {
   const [products, setProducts] = useState(null);
@@ -15,10 +16,7 @@ function useProducts() {
 
         return response.json();
       })
-      .then((data) => {
-        console.log(data);
-        setProducts(data);
-      })
+      .then((data) => setProducts(data))
       .catch((error) => setError(error))
       .finally(() => setLoading(false));
   }, []);
@@ -28,6 +26,12 @@ function useProducts() {
 
 function ShopProducts() {
   const { products, loading, error } = useProducts();
+  const { category } = useParams();
+
+  const entries =
+    category === "all"
+      ? products
+      : products?.filter((p) => p.category === category);
 
   return (
     <div className={styles.container}>
@@ -36,8 +40,8 @@ function ShopProducts() {
       <div className={styles.grid}>
         {loading && <p>Loading...</p>}
         {error && <p>{error.message}</p>}
-        {products &&
-          products.map((product) => {
+        {entries &&
+          entries.map((product) => {
             return <ShopCard product={product} />;
           })}
       </div>

@@ -14,7 +14,7 @@ function ShopFilter() {
       {categories && (
         <ul className={styles.list}>
           <NavLink
-            to="/shop"
+            to="/shop/all"
             className={({ isActive }) =>
               `${styles.link} ${isActive ? styles.active : ""}`
             }
@@ -23,7 +23,7 @@ function ShopFilter() {
           </NavLink>
           {categories.map((category) => (
             <NavLink
-              to={`:${category}`}
+              to={`/shop/${category}`}
               className={({ isActive }) =>
                 `${styles.link} ${isActive ? styles.active : ""}`
               }
