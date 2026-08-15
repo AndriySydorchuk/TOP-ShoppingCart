@@ -33,7 +33,7 @@ function useCartProducts(cart) {
   return { products, loading, error };
 }
 
-function CartContent({ cart }) {
+function CartContent({ cart, setCart }) {
   const { products, loading, error } = useCartProducts(cart);
 
   return (
@@ -46,7 +46,12 @@ function CartContent({ cart }) {
           <div className={styles.cards}>
             {products.map((product) => {
               return (
-                <CartCard cart={cart} product={product} key={product.id} />
+                <CartCard
+                  cart={cart}
+                  setCart={setCart}
+                  product={product}
+                  key={product.id}
+                />
               );
             })}
           </div>

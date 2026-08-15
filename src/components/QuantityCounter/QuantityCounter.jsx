@@ -1,18 +1,50 @@
 import styles from "./QuantityCounter.module.css";
 
-function QuantityCounter({ count, setCount, inputVal, setInputVal }) {
+function QuantityCounter({
+  count,
+  setCount,
+  inputVal,
+  setInputVal,
+  product,
+  cart,
+  setCart,
+  isUpdateCart,
+}) {
+  function updateCart(newQuantity) {
+    const cartProduct = cart.products.find((p) => p.productId === product.id);
+
+    const newCartProducts = cart.products.filter(
+      (p) => p.productId !== product.id,
+    );
+
+    setCart({
+      ...cart,
+      products: [
+        ...newCartProducts,
+        {
+          ...cartProduct,
+          quantity: newQuantity,
+        },
+      ],
+    });
+  }
+
   function decrement() {
     if (count < 2) return;
 
     const newCount = count - 1;
     setCount(newCount);
     setInputVal(String(newCount));
+
+    if (isUpdateCart) updateCart(newCount);
   }
 
   function increment() {
     const newCount = count + 1;
     setCount(newCount);
     setInputVal(String(newCount));
+
+    if (isUpdateCart) updateCart(newCount);
   }
 
   function handleCountChange(e) {
@@ -26,6 +58,8 @@ function QuantityCounter({ count, setCount, inputVal, setInputVal }) {
 
     if (newCount >= 1) {
       setCount(newCount);
+
+      if (isUpdateCart) updateCart(newCount);
     }
   }
 

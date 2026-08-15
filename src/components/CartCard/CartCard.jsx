@@ -2,11 +2,19 @@ import QuantityCounter from "../QuantityCounter/QuantityCounter";
 import styles from "./CartCard.module.css";
 import { useState } from "react";
 
-function CartCard({ cart, product }) {
+function CartCard({ cart, setCart, product }) {
   const quantity = cart.products.find(
     (p) => p.productId === product.id,
-  ).quantity;
+  )?.quantity;
   const [count, setCount] = useState(quantity);
+  const [inputVal, setInputVal] = useState(String(quantity));
+
+  function removeFromCart() {
+    setCart({
+      ...cart,
+      products: cart.products.filter((p) => p.productId !== product.id),
+    });
+  }
 
   return (
     <div className={styles.card}>
@@ -16,8 +24,19 @@ function CartCard({ cart, product }) {
           <h3 className={styles.title}>{product.title}</h3>
           <p className={styles.description}>{product.description}</p>
           <div className={styles.actions}>
-            <QuantityCounter countState={[count, setCount]} />
-            <button className={styles.removeBtn}>Remove</button>
+            <QuantityCounter
+              count={count}
+              setCount={setCount}
+              inputVal={inputVal}
+              setInputVal={setInputVal}
+              product={product}
+              cart={cart}
+              setCart={setCart}
+              isUpdateCart={true}
+            />
+            <button className={styles.removeBtn} onClick={removeFromCart}>
+              Remove
+            </button>
           </div>
         </div>
         <p className={styles.price}>

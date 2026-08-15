@@ -47,6 +47,10 @@ function ShopCard({ cart, setCart, product }) {
               setCount={setCount}
               inputVal={inputVal}
               setInputVal={setInputVal}
+              product={product}
+              cart={cart}
+              setCart={setCart}
+              isUpdateCart={false}
             />
           )}
           {isInCart ? (
