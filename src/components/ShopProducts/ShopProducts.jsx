@@ -43,7 +43,14 @@ function ShopProducts({ cart, setCart }) {
         {error && <p>{error.message}</p>}
         {entries &&
           entries.map((product) => {
-            return <ShopCard cart={cart} setCart={setCart} product={product} />;
+            return (
+              <ShopCard
+                cart={cart}
+                setCart={setCart}
+                product={product}
+                key={product.id}
+              />
+            );
           })}
       </div>
     </div>

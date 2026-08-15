@@ -27,6 +27,7 @@ function ShopFilter() {
             <NavLink
               to={`/shop?category=${category}`}
               className={`${styles.link} ${currentCategory === category ? styles.active : ""}`}
+              key={category}
             >
               {category}
             </NavLink>
