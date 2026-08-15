@@ -13,7 +13,7 @@ function App() {
 
   return (
     <div className={styles.container}>
-      <Header />
+      <Header cart={cart} />
       <Outlet context={[cart, setCart]} />
       <Footer />
     </div>

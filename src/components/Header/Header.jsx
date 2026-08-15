@@ -71,8 +71,8 @@ function Header({ cart }) {
           }
         >
           <ShoppingCart />
-          {cart?.length > 0 && (
-            <span className={styles.cartCount}>{cart.length}</span>
+          {cart.products.length > 0 && (
+            <span className={styles.cartCount}>{cart.products.length}</span>
           )}
         </NavLink>
       </nav>
