@@ -2,7 +2,7 @@ import styles from "./HomeHero.module.css";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 
-function Hero() {
+function HomeHero() {
   return (
     <section className={styles.hero}>
       <div className={styles.heroContent}>
@@ -23,4 +23,4 @@ function Hero() {
   );
 }
 
-export default Hero;
+export default HomeHero;
