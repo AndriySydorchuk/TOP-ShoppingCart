@@ -1,9 +1,12 @@
+import QuantityCounter from "../QuantityCounter/QuantityCounter";
 import styles from "./CartCard.module.css";
+import { useState } from "react";
 
 function CartCard({ cart, product }) {
   const quantity = cart.products.find(
     (p) => p.productId === product.id,
   ).quantity;
+  const [count, setCount] = useState(quantity);
 
   return (
     <div className={styles.card}>
@@ -13,27 +16,7 @@ function CartCard({ cart, product }) {
           <h3 className={styles.title}>{product.title}</h3>
           <p className={styles.description}>{product.description}</p>
           <div className={styles.actions}>
-            <div className={styles.countBox}>
-              <button
-                aria-label="Decrease quantity"
-                className={styles.countDecreaseBtn}
-              >
-                -
-              </button>
-              <input
-                className={styles.countInput}
-                name="countInput"
-                min="1"
-                type="number"
-                value={quantity}
-              />
-              <button
-                aria-label="Increase quantity"
-                className={styles.countIncreaseBtn}
-              >
-                +
-              </button>
-            </div>
+            <QuantityCounter countState={[count, setCount]} />
             <button className={styles.removeBtn}>Remove</button>
           </div>
         </div>

@@ -65,61 +65,6 @@
   gap: var(--base);
 }
 
-.countBox {
-  display: flex;
-  max-width: 50%;
-  background-color: var(--background);
-  composes: roundedDf from "../../styles/rounded.module.css";
-}
-
-.countInput {
-  width: 100%;
-  border: 0;
-  text-align: center;
-  background-color: transparent;
-  padding: 0.75rem;
-}
-
-input[type="number"] {
-  -moz-appearance: textfield;
-}
-
-input[type="number"]::-webkit-inner-spin-button,
-input[type="number"]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-
-.countDecreaseBtn,
-.countIncreaseBtn {
-  border: 0;
-  background-color: transparent;
-  cursor: pointer;
-  padding: 0.75rem 1rem;
-  composes: roundedDf from "../../styles/rounded.module.css";
-  transition: background-color .1s ease-in-out, color .1s ease-in-out;
-}
-
-.countDecreaseBtn {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.countIncreaseBtn {
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
-}
-
-.countDecreaseBtn:hover {
-  background-color: var(--error);
-  color: var(--on-error);
-}
-
-.countIncreaseBtn:hover {
-  background-color: #008000;
-  color: var(--on-error);
-}
-
 .cartBtn {
   padding: 1rem 1.5rem;
   background-color: var(--primary-container);
@@ -156,33 +101,13 @@ input[type="number"]::-webkit-outer-spin-button {
     font-weight: 400;
     line-height: 28px;
   }
-
-  .countInput {
-    padding: 0.5rem;
-  }
-
-  .countDecreaseBtn,
-  .countIncreaseBtn {
-    padding: 0.5rem .75rem;
-  }
-
+  
   .cartBtn {
     padding: .75rem 1rem;
   }
 }
 
-@media (max-width: 400px) {
-  .countBox {
-    font-size: 12px;
-    max-width: 40%;
-  }
-
-  .countInput {
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .cartBtn {
+@media (max-width: 400px) {.cartBtn {
     font-size: 12px;
     font-weight: 400;
     padding: .5rem .75rem;

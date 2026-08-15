@@ -1,0 +1,74 @@
+.countBox {
+  display: flex;
+  background-color: var(--background);
+  composes: roundedDf from "../../styles/rounded.module.css";
+  outline: 1px solid var(--outline-variant);
+}
+
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.countInput {
+  width: 5ch;
+  border: 0;
+  text-align: center;
+  background-color: transparent;
+  padding: 0.75rem;
+}
+
+.countDecreaseBtn,
+.countIncreaseBtn {
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  transition: background-color .2s ease-in-out, transform .2s ease-in-out;
+  will-change: transform;
+}
+
+.countDecreaseBtn {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.countIncreaseBtn {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.countDecreaseBtn:hover {
+  background-color: #ff000033;
+  transform: scale(1.1);
+}
+
+.countIncreaseBtn:hover {
+  background-color: #00800033;
+  transform: scale(1.1);
+}
+
+
+@media (max-width: 500px) {
+  .countInput {
+    padding: 0.5rem;
+  }
+
+  .countDecreaseBtn,
+  .countIncreaseBtn {
+    padding: 0.5rem .75rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .countBox {
+    font-size: 12px;
+  }
+}
