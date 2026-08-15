@@ -65,7 +65,7 @@
   gap: var(--base);
 }
 
-.cartBtn {
+.addBtn {
   padding: 1rem 1.5rem;
   background-color: var(--primary-container);
   composes: roundedDf from "../../styles/rounded.module.css";
@@ -79,8 +79,26 @@
   transition: transform .2s ease-in-out;
 }
 
-.cartBtn:hover {
+.addBtn:hover {
   transform: scale(1.1);
+}
+
+.removeBtn {
+  padding: 1rem 1.5rem;
+  background-color: var(--error);
+  composes: roundedDf from "../../styles/rounded.module.css";
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.05em;
+  color: var(--on-error);
+  border: 0;
+  cursor: pointer;
+  transition: transform .2s ease-in-out;
+}
+
+.removeBtn:hover {
+  transform: scale(1.05);
 }
 
 @media (max-width: 500px) {
@@ -102,12 +120,15 @@
     line-height: 28px;
   }
   
-  .cartBtn {
+  .addBtn,
+  .removeBtn {
     padding: .75rem 1rem;
   }
 }
 
-@media (max-width: 400px) {.cartBtn {
+@media (max-width: 400px) {
+  .addBtn,
+  .removeBtn {
     font-size: 12px;
     font-weight: 400;
     padding: .5rem .75rem;

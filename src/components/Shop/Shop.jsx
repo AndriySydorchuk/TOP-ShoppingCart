@@ -1,11 +1,13 @@
 import ShopHero from "../ShopHero/ShopHero";
-import { Outlet } from "react-router";
+import { Outlet, useOutletContext } from "react-router";
 
 function Shop() {
+  const context = useOutletContext();
+
   return (
     <section>
       <ShopHero />
-      <Outlet />
+      <Outlet context={context} />
     </section>
   );
 }

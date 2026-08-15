@@ -2,7 +2,7 @@ import ShopCard from "../ShopCard/ShopCard";
 import styles from "./ShopProducts.module.css";
 import { useState, useEffect } from "react";
 import ShopFilter from "../ShopFilter/ShopFilter";
-import { useParams } from "react-router";
+import { useParams, useOutletContext } from "react-router";
 
 function useProducts() {
   const [products, setProducts] = useState(null);
@@ -27,6 +27,7 @@ function useProducts() {
 function ShopProducts() {
   const { products, loading, error } = useProducts();
   const { category } = useParams();
+  const [cart, setCart] = useOutletContext();
 
   const entries =
     category === "all"
@@ -42,7 +43,7 @@ function ShopProducts() {
         {error && <p>{error.message}</p>}
         {entries &&
           entries.map((product) => {
-            return <ShopCard product={product} />;
+            return <ShopCard cart={cart} setCart={setCart} product={product} />;
           })}
       </div>
     </div>

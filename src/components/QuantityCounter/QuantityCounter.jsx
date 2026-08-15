@@ -1,10 +1,6 @@
 import styles from "./QuantityCounter.module.css";
-import { useState } from "react";
 
-function QuantityCounter({ countState }) {
-  const [count, setCount] = countState;
-  const [inputVal, setInputVal] = useState(String(count));
-
+function QuantityCounter({ count, setCount, inputVal, setInputVal }) {
   function decrement() {
     if (count < 2) return;
 
@@ -24,7 +20,6 @@ function QuantityCounter({ countState }) {
 
     setInputVal(value);
 
-    // Don't update count while the input is empty
     if (value === "") return;
 
     const newCount = Number(value);
