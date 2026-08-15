@@ -13,7 +13,7 @@ function EmptyCart() {
         Looks like you haven't added anything to your cart yet. Explore our
         collection and find something you love.
       </p>
-      <Link to="/" className={styles.link}>
+      <Link to="/shop?category=all" className={styles.link}>
         <button className={styles.btn}>
           Continue Shopping <ArrowRight />
         </button>

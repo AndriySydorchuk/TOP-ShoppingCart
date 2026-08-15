@@ -32,7 +32,7 @@ function Header({ cart }) {
             Home
           </NavLink>
           <NavLink
-            to="/shop/all"
+            to="/shop?category=all"
             className={({ isActive }) =>
               `${styles.navLink} ${isActive ? styles.active : ""}`
             }
@@ -56,7 +56,7 @@ function Header({ cart }) {
             Home
           </NavLink>
           <NavLink
-            to="/shop/all"
+            to="/shop?category=all"
             className={({ isActive }) =>
               `${styles.navLink} ${isActive ? styles.active : ""}`
             }

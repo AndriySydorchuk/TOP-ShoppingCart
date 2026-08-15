@@ -35,7 +35,7 @@ function Categories() {
     <section className={styles.section}>
       <div className={styles.titleContainer}>
         <h3 className={styles.title}>Featured Categories</h3>
-        <Link to="/shop/all" className={styles.viewAllLink}>
+        <Link to="/shop?category=all" className={styles.viewAllLink}>
           View All
           <ChevronRight />
         </Link>
@@ -44,7 +44,7 @@ function Categories() {
         {categories.map((category) => {
           return (
             <Link
-              to={`/shop/${category}`}
+              to={`/shop?category=${category}`}
               className={styles.card}
               key={category}
             >

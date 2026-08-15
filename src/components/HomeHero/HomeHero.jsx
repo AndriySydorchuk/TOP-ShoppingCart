@@ -12,7 +12,7 @@ function Hero() {
           seamlessly integrate into your modern lifestyle. Uncompromising
           quality meets timeless design.
         </p>
-        <Link to="/shop" className={styles.shopLink}>
+        <Link to="/shop?category=all" className={styles.shopLink}>
           <button className={styles.shopBtn}>
             Shop Now
             <ArrowRight />

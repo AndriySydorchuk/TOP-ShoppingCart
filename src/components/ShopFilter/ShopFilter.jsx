@@ -1,9 +1,11 @@
 import styles from "./ShopFilter.module.css";
 import useCategories from "../../hooks/useCategories";
-import { NavLink } from "react-router";
+import { NavLink, useSearchParams } from "react-router";
 
 function ShopFilter() {
   const { categories, loading, error } = useCategories();
+  const [searchParams] = useSearchParams();
+  const currentCategory = searchParams.get("category");
 
   return (
     <nav className={styles.container}>
@@ -14,19 +16,17 @@ function ShopFilter() {
       {categories && (
         <ul className={styles.list}>
           <NavLink
-            to="/shop/all"
-            className={({ isActive }) =>
-              `${styles.link} ${isActive ? styles.active : ""}`
+            to="/shop?category=all"
+            className={() =>
+              `${styles.link} ${currentCategory === "all" ? styles.active : ""}`
             }
           >
             All Products
           </NavLink>
           {categories.map((category) => (
             <NavLink
-              to={`/shop/${category}`}
-              className={({ isActive }) =>
-                `${styles.link} ${isActive ? styles.active : ""}`
-              }
+              to={`/shop?category=${category}`}
+              className={`${styles.link} ${currentCategory === category ? styles.active : ""}`}
             >
               {category}
             </NavLink>
