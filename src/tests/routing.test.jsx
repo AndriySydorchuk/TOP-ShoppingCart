@@ -32,6 +32,7 @@ describe("routing test", () => {
       name: /elevate your everyday/i,
     });
 
+    expect(router.state.location.pathname).toBe("/");
     expect(homeTitle).toBeInTheDocument();
 
     await user.click(shopLink);
@@ -40,6 +41,8 @@ describe("routing test", () => {
       name: /curated collection/i,
     });
 
+    expect(router.state.location.pathname).not.toBe("/");
+    expect(router.state.location.pathname).toContain("shop");
     expect(homeTitle).not.toBeInTheDocument();
     expect(shopTitle).toBeInTheDocument();
   });
@@ -53,6 +56,8 @@ describe("routing test", () => {
     const homeTitle = screen.getByRole("heading", {
       name: /elevate your everyday/i,
     });
+
+    expect(router.state.location.pathname).toBe("/");
     expect(homeTitle).toBeInTheDocument();
 
     const header = screen.getByRole("banner");
@@ -62,6 +67,8 @@ describe("routing test", () => {
 
     const cartTitle = screen.getByRole("heading", { name: /^your cart$/i });
 
+    expect(router.state.location.pathname).not.toBe("/");
+    expect(router.state.location.pathname).toContain("cart");
     expect(homeTitle).not.toBeInTheDocument();
     expect(cartTitle).toBeInTheDocument();
   });
@@ -77,6 +84,8 @@ describe("routing test", () => {
     const shopTitle = screen.getByRole("heading", {
       name: /curated collection/i,
     });
+
+    expect(router.state.location.pathname).toContain("shop");
     expect(shopTitle).toBeInTheDocument();
 
     const header = screen.getByRole("banner");
@@ -88,6 +97,8 @@ describe("routing test", () => {
       name: /elevate your everyday/i,
     });
 
+    expect(router.state.location.pathname).not.toContain("shop");
+    expect(router.state.location.pathname).toBe("/");
     expect(shopTitle).not.toBeInTheDocument();
     expect(homeTitle).toBeInTheDocument();
   });
@@ -99,6 +110,8 @@ describe("routing test", () => {
     render(<RouterProvider router={router} />);
 
     const cartTitle = screen.getByRole("heading", { name: /^your cart$/i });
+
+    expect(router.state.location.pathname).toBe("/cart");
     expect(cartTitle).toBeInTheDocument();
 
     const header = screen.getByRole("banner");
@@ -112,6 +125,8 @@ describe("routing test", () => {
       name: /elevate your everyday/i,
     });
 
+    expect(router.state.location.pathname).not.toBe("/cart");
+    expect(router.state.location.pathname).toBe("/");
     expect(cartTitle).not.toBeInTheDocument();
     expect(homeTitle).toBeInTheDocument();
   });
@@ -127,6 +142,8 @@ describe("routing test", () => {
     const shopTitle = screen.getByRole("heading", {
       name: /curated collection/i,
     });
+
+    expect(router.state.location.pathname).toContain("/shop");
     expect(shopTitle).toBeInTheDocument();
 
     const header = screen.getByRole("banner");
@@ -136,6 +153,8 @@ describe("routing test", () => {
 
     const cartTitle = screen.getByRole("heading", { name: /^your cart$/i });
 
+    expect(router.state.location.pathname).not.toContain("/shop");
+    expect(router.state.location.pathname).toContain("/cart");
     expect(shopTitle).not.toBeInTheDocument();
     expect(cartTitle).toBeInTheDocument();
   });
@@ -147,6 +166,8 @@ describe("routing test", () => {
     render(<RouterProvider router={router} />);
 
     const cartTitle = screen.getByRole("heading", { name: /^your cart$/i });
+
+    expect(router.state.location.pathname).toContain("/cart");
     expect(cartTitle).toBeInTheDocument();
 
     const header = screen.getByRole("banner");
@@ -158,6 +179,8 @@ describe("routing test", () => {
       name: /curated collection/i,
     });
 
+    expect(router.state.location.pathname).not.toContain("/cart");
+    expect(router.state.location.pathname).toContain("/shop");
     expect(cartTitle).not.toBeInTheDocument();
     expect(shopTitle).toBeInTheDocument();
   });
@@ -182,6 +205,8 @@ describe("routing test", () => {
     render(<RouterProvider router={router} />);
 
     const errorTitle = screen.getByRole("heading", { name: /page not found/i });
+
+    expect(router.state.location.pathname).not.toContain("/");
     expect(errorTitle).toBeInTheDocument();
 
     const returnHomeLink = screen.getByRole("link", {
@@ -194,6 +219,7 @@ describe("routing test", () => {
       name: /elevate your everyday/i,
     });
 
+    expect(router.state.location.pathname).toContain("/");
     expect(errorTitle).not.toBeInTheDocument();
     expect(homeTitle).toBeInTheDocument();
   });
@@ -207,6 +233,7 @@ describe("routing test", () => {
     render(<RouterProvider router={router} />);
 
     const errorTitle = screen.getByRole("heading", { name: /page not found/i });
+
     expect(errorTitle).toBeInTheDocument();
 
     const shoppingLink = screen.getByRole("link", {
@@ -219,6 +246,7 @@ describe("routing test", () => {
       name: /curated collection/i,
     });
 
+    expect(router.state.location.pathname).toContain("/shop");
     expect(errorTitle).not.toBeInTheDocument();
     expect(shopTitle).toBeInTheDocument();
   });
