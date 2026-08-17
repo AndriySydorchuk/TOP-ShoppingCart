@@ -9,7 +9,7 @@ function Header({ cart }) {
 
   return (
     <header className={styles.header}>
-      <nav>
+      <nav className={styles.burgerMenuNav}>
         <button
           className={styles.burgerMenuBtn}
           onClick={() => setIsMenuOpen((prev) => !prev)}
@@ -69,6 +69,7 @@ function Header({ cart }) {
           className={({ isActive }) =>
             `${styles.navLink} ${styles.cartLink} ${isActive ? styles.active : ""}`
           }
+          aria-label="Cart"
         >
           <ShoppingCart />
           {cart.products.length > 0 && (

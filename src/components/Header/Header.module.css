@@ -1,6 +1,6 @@
 .header {
   display: grid;
-  grid-template-columns: auto 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   align-items: center;
   position: relative;
   width: 100vw;
@@ -82,6 +82,10 @@
   text-underline-offset: 4px;
 }
 
+.burgerMenuNav {
+  display: none;
+}
+
 .burgerMenuBtn {
   display: none;
   background-color: transparent;
@@ -135,6 +139,7 @@
     display: flex;
     justify-content: space-between;
     padding: var(--stack-sm) var(--stack-md);
+    grid-template-columns: auto 1fr 1fr;
   }
 
   h1.title {
@@ -146,6 +151,10 @@
 
   .navLinks {
     display: none;
+  }
+
+  .burgerMenuNav {
+    display: block;
   }
 
   .burgerMenuBtn {
