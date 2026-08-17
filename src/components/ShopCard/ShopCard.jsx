@@ -55,7 +55,7 @@ function ShopCard({ cart, setCart, product }) {
           )}
           {isInCart ? (
             <button className={styles.removeBtn} onClick={removeFromCart}>
-              Remove form Cart
+              Remove from Cart
             </button>
           ) : (
             <button className={styles.addBtn} onClick={addToCart}>
