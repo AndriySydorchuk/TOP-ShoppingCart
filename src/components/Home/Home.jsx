@@ -4,11 +4,11 @@ import Categories from "../Categories/Categories";
 
 function Home() {
   return (
-    <>
+    <main>
       <HomeHero />
       <Categories />
       <Benefits />
-    </>
+    </main>
   );
 }
 
