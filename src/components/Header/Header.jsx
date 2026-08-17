@@ -73,7 +73,12 @@ function Header({ cart }) {
         >
           <ShoppingCart />
           {cart.products.length > 0 && (
-            <span className={styles.cartCount}>{cart.products.length}</span>
+            <span
+              className={styles.cartCount}
+              aria-label="Number of items in cart"
+            >
+              {cart.products.length}
+            </span>
           )}
         </NavLink>
       </nav>
