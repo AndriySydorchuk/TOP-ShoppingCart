@@ -110,7 +110,6 @@ describe("CartSummary component", () => {
         <CartSummaryHarness {...mockProps} />
       </MemoryRouter>,
     );
-    screen.debug();
 
     const total = screen.getByTestId("totalValue");
     expect(total.textContent).toBe("$0.20");
