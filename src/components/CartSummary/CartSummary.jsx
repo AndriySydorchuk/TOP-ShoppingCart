@@ -29,7 +29,9 @@ function CartSummary({ cart, products }) {
         </p>
         <p className={styles.infoTotal}>
           <span>Total</span>
-          <span>${subtotal % 1 !== 0 ? subtotal.toFixed(2) : subtotal}</span>
+          <span data-testid="totalValue">
+            ${subtotal % 1 !== 0 ? subtotal.toFixed(2) : subtotal}
+          </span>
         </p>
       </div>
 
