@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { NavLink } from "react-router";
 
-function Footer({ cart }) {
+function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.content}>
@@ -67,9 +67,6 @@ function Footer({ cart }) {
             >
               <ShoppingCart />
               Cart
-              {cart?.length > 0 && (
-                <span className={styles.cartCount}>{cart.length}</span>
-              )}
             </NavLink>
           </nav>
         </div>
