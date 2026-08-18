@@ -2,10 +2,6 @@ import styles from "./Benefits.module.css";
 import { benefits } from "../../utils/data";
 
 function Benefits() {
-  const deviceType = window.matchMedia("(max-width: 800px)").matches
-    ? "mobile"
-    : "desktop";
-
   return (
     <section className={styles.section}>
       <div className={styles.content}>
@@ -18,7 +14,12 @@ function Benefits() {
                 <Icon className={styles.icon} />
               </div>
               <h3 className={styles.title}>{benefit.title}</h3>
-              <p className={styles.text}>{benefit.caption[deviceType]}</p>
+              <p className={`${styles.text} ${styles.textDesktop}`}>
+                {benefit.caption.desktop}
+              </p>
+              <p className={`${styles.text} ${styles.textMobile}`}>
+                {benefit.caption.mobile}
+              </p>
             </div>
           );
         })}

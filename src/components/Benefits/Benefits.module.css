@@ -56,6 +56,14 @@
   composes: bodyMd from "../../styles/typography.module.css";
 }
 
+.textDesktop {
+  display: block;
+}
+
+.textMobile {
+  display: none;
+}
+
 @media (max-width: 1100px) {
   .content {
     display: grid;
@@ -72,6 +80,16 @@
 @media (max-width: 1100px) {
   .title {
     font-size: 12px;
+  }
+}
+
+@media (max-width: 800px) {
+  .textDesktop {
+    display: none;
+  }
+
+  .textMobile {
+    display: block;
   }
 }
 
