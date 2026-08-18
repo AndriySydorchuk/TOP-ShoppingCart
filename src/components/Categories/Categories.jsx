@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { categoryCaptions } from "../../utils/data";
 import { ChevronRight } from "lucide-react";
 import useCategories from "../../hooks/useCategories";
+import { getCategoryImage } from "../../utils/categoryImages";
 
 function Categories() {
   const { categories, loading, error } = useCategories();
@@ -29,7 +30,7 @@ function Categories() {
               key={category}
             >
               <img
-                src={`../src/assets/${category}.jpg`}
+                src={getCategoryImage(category)}
                 className={styles.cardImg}
               />
               <div className={styles.cardText}>
