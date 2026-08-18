@@ -36,10 +36,8 @@ function CartSummary({ cart, products }) {
       </div>
 
       <Link to="/checkout" className={styles.checkoutLink}>
-        <button className={styles.checkoutBtn}>
-          Proceed to Checkout
-          <ArrowRight />
-        </button>
+        Proceed to Checkout
+        <ArrowRight />
       </Link>
 
       <p className={styles.addInfo}>

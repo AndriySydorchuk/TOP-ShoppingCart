@@ -50,9 +50,6 @@
 .shopLink {
   text-decoration: none;
   max-width: max-content;
-}
-
-.shopBtn {
   background-color: var(--primary-container);
   padding: 1rem 2rem;
   display: flex;
@@ -67,7 +64,7 @@
   will-change: transform;
 }
 
-.shopBtn:hover {
+.shopLink:hover {
   transform: scale(1.1);
 }
 
@@ -108,7 +105,7 @@
     line-height: 24px;
   }
 
-  .shopBtn {
+  .shopLink {
     padding: 0.75rem 2rem;
     border-radius: 9999px;
   }

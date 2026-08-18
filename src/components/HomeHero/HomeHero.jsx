@@ -13,10 +13,8 @@ function HomeHero() {
           quality meets timeless design.
         </p>
         <Link to="/shop?category=all" className={styles.shopLink}>
-          <button className={styles.shopBtn}>
-            Shop Now
-            <ArrowRight />
-          </button>
+          Shop Now
+          <ArrowRight />
         </Link>
       </div>
     </section>

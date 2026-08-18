@@ -65,10 +65,6 @@
 .checkoutLink {
   text-decoration: none;
   min-width: 100%;
-}
-
-.checkoutBtn {
-  min-width: 100%;
   background-color: var(--primary-container);
   padding: 1rem 2rem;
   display: flex;
@@ -84,7 +80,7 @@
   will-change: transform;
 }
 
-.checkoutBtn:hover {
+.checkoutLink:hover {
   transform: scale(1.05);
 }
 
@@ -122,7 +118,7 @@
     gap: var(--base);
   }
 
-  .checkoutBtn {
+  .checkoutLink {
     padding: .5rem 1rem;
   }
 

@@ -37,9 +37,6 @@
 
 .link {
   text-decoration: none;
-}
-
-.btn {
   display: flex;
   align-items: center;
   gap: var(--base);
@@ -54,7 +51,7 @@
   will-change: transform;
 }
 
-.btn:hover {
+.link:hover {
   transform: scale(1.1);
 }
 
@@ -82,13 +79,13 @@
     line-height: 24px;
   }
 
-  .btn {
+  .link {
     padding: .75rem 1.5rem;
   }
 }
 
 @media (max-width: 400px) {
-  .btn {
+  .link {
     padding: .5rem .75rem;
     font-size: 12px;
   }
