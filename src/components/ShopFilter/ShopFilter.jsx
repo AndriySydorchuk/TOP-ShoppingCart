@@ -15,22 +15,25 @@ function ShopFilter() {
       {error && <p>{error.message}</p>}
       {categories && (
         <ul className={styles.list}>
-          <NavLink
-            to="/shop?category=all"
-            className={() =>
-              `${styles.link} ${currentCategory === "all" ? styles.active : ""}`
-            }
-          >
-            All Products
-          </NavLink>
-          {categories.map((category) => (
+          <li>
             <NavLink
-              to={`/shop?category=${category}`}
-              className={`${styles.link} ${currentCategory === category ? styles.active : ""}`}
-              key={category}
+              to="/shop?category=all"
+              className={() =>
+                `${styles.link} ${currentCategory === "all" ? styles.active : ""}`
+              }
             >
-              {category}
+              All Products
             </NavLink>
+          </li>
+          {categories.map((category) => (
+            <li className={styles.listItem} key={category}>
+              <NavLink
+                to={`/shop?category=${category}`}
+                className={`${styles.link} ${currentCategory === category ? styles.active : ""}`}
+              >
+                {category}
+              </NavLink>
+            </li>
           ))}
         </ul>
       )}
