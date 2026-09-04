@@ -1,6 +1,6 @@
 import { LucideIcon } from "lucide-react";
 
-type CategoryKey = "electronics" | "jewelery" | "men's clothing" | "women's clothing";
+export type CategoryKey = "electronics" | "jewelery" | "men's clothing" | "women's clothing";
 
 export type CategoryCaptions = {
     [key in CategoryKey]: string;
