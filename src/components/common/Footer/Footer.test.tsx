@@ -5,11 +5,9 @@ import Footer from "./Footer";
 
 describe("Footer component", () => {
   it("renders Footer component", () => {
-    const mockCart = { products: [] };
-
     const { container } = render(
       <MemoryRouter>
-        <Footer cart={mockCart} />
+        <Footer />
       </MemoryRouter>,
     );
 
