@@ -22,26 +22,29 @@ function Categories() {
         </Link>
       </div>
       <div className={styles.grid}>
-        {categories.map((category) => {
-          return (
-            <Link
-              to={`/shop?category=${category}`}
-              className={styles.card}
-              key={category}
-            >
-              <img
-                src={getCategoryImage(category)}
-                className={styles.cardImg}
-              />
-              <div className={styles.cardText}>
-                <p className={styles.cardTitle}>{category}</p>
-                <p className={styles.cardCaption}>
-                  {categoryCaptions[category]}
-                </p>
-              </div>
-            </Link>
-          );
-        })}
+        {
+          categories ?
+            categories.map((category) => {
+              return (
+                <Link
+                  to={`/shop?category=${category}`}
+                  className={styles.card}
+                  key={category}
+                >
+                  <img
+                    src={getCategoryImage(category)}
+                    className={styles.cardImg}
+                  />
+                  <div className={styles.cardText}>
+                    <p className={styles.cardTitle}>{category}</p>
+                    <p className={styles.cardCaption}>
+                      {categoryCaptions[category]}
+                    </p>
+                  </div>
+                </Link>
+              );
+            }) : null
+        }
       </div>
     </section>
   );
