@@ -4,6 +4,7 @@ import Home from "../components/Home/Home";
 import Shop from "../components/Shop/Shop";
 import Cart from "../components/Cart/Cart";
 import ErrorPage from "../components/ErrorPage/ErrorPage";
+import { RouteObject } from "react-router";
 
 export const routes = [
   {
@@ -30,4 +31,4 @@ export const routes = [
       },
     ],
   },
-];
+] satisfies RouteObject[];
