@@ -1,4 +1,16 @@
+import { Cart, Product } from "../../../types";
 import styles from "./QuantityCounter.module.css";
+
+interface QuantityCounterProps {
+  count: number;
+  setCount: React.Dispatch<React.SetStateAction<number>>;
+  inputVal: string;
+  setInputVal: React.Dispatch<React.SetStateAction<string>>;
+  product: Product;
+  cart: Cart;
+  setCart: React.Dispatch<React.SetStateAction<Cart>>;
+  isUpdateCart: boolean;
+}
 
 function QuantityCounter({
   count,
@@ -9,23 +21,11 @@ function QuantityCounter({
   cart,
   setCart,
   isUpdateCart,
-}) {
-  function updateCart(newQuantity) {
-    const cartProduct = cart.products.find((p) => p.productId === product.id);
-
-    const newCartProducts = cart.products.filter(
-      (p) => p.productId !== product.id,
-    );
-
+}: QuantityCounterProps) {
+  function updateCart(newQuantity: number) {
     setCart({
       ...cart,
-      products: [
-        ...newCartProducts,
-        {
-          ...cartProduct,
-          quantity: newQuantity,
-        },
-      ],
+      products: cart.products.map(p => p.productId === product.id ? { ...p, quantity: newQuantity } : p),
     });
   }
 
@@ -47,7 +47,7 @@ function QuantityCounter({
     if (isUpdateCart) updateCart(newCount);
   }
 
-  function handleCountChange(e) {
+  function handleCountChange(e: React.ChangeEvent<HTMLInputElement>) {
     const value = e.target.value;
 
     setInputVal(value);

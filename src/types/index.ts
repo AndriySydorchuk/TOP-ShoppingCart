@@ -16,3 +16,25 @@ export interface Benefit {
     readonly caption: Caption;
     readonly icon: LucideIcon;
 }
+
+export interface Product {
+    id: number,
+    title: string;
+    price: number;
+    description: string;
+    category: CategoryKey;
+    image: string;
+    rating: {
+        rate: number;
+        count: number;
+    }
+}
+
+export interface CartProduct {
+    productId: number;
+    quantity: number;
+}
+
+export interface Cart {
+    products: CartProduct[]
+}

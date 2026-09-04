@@ -4,24 +4,54 @@ import { MemoryRouter } from "react-router";
 import QuantityCounter from "./QuantityCounter";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
+import { Product, Cart } from "../../../types";
 
-function getMockProps(overrides = {}) {
+function getMockProps(overrides: Partial<QuantityCounterHarnessProps> = {}): QuantityCounterHarnessProps {
   return {
     count: 1,
     setCount: vi.fn(),
     inputVal: "1",
     setInputVal: vi.fn(),
-    product: {},
-    cart: { products: [] },
+    product: {
+      id: 0,
+      title: "Test Product",
+      price: 0.10,
+      description: "Test description",
+      category: "electronics",
+      image: "https://via.placeholder.com/150",
+      rating: {
+        rate: 0,
+        count: 0,
+      }
+    },
+    cart: {
+      products: [
+        {
+          productId: 0,
+          quantity: 1,
+        }
+      ]
+    },
     setCart: vi.fn(),
     isUpdateCart: false,
     ...overrides,
   };
 }
 
-function QuantityCounterHarness(initialProps) {
-  const [count, setCount] = useState(initialProps.count);
-  const [inputVal, setInputVal] = useState(initialProps.inputVal);
+interface QuantityCounterHarnessProps {
+  count: number;
+  setCount: React.Dispatch<React.SetStateAction<number>>;
+  inputVal: string;
+  setInputVal: React.Dispatch<React.SetStateAction<string>>;
+  product: Product;
+  cart: Cart;
+  setCart: React.Dispatch<React.SetStateAction<Cart>>;
+  isUpdateCart: boolean;
+}
+
+function QuantityCounterHarness(initialProps: QuantityCounterHarnessProps) {
+  const [count, setCount] = useState<number>(initialProps.count);
+  const [inputVal, setInputVal] = useState<string>(initialProps.inputVal);
 
   return (
     <QuantityCounter
