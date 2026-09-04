@@ -1,9 +1,9 @@
-import Root from "../components/Root";
-import App from "../components/App/App";
-import Home from "../components/Home/Home";
-import Shop from "../components/Shop/Shop";
-import Cart from "../components/Cart/Cart";
-import ErrorPage from "../components/ErrorPage/ErrorPage";
+import Root from "../components/layout/Root/Root";
+import App from "../components/layout/App/App";
+import Home from "../components/home/Home/Home";
+import Shop from "../components/shop/Shop/Shop";
+import Cart from "../components/cart/Cart/Cart";
+import ErrorPage from "../components/layout/ErrorPage/ErrorPage";
 import { RouteObject } from "react-router";
 
 export const routes = [
