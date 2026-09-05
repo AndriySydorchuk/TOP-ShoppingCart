@@ -3,21 +3,26 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import userEvent from "@testing-library/user-event";
 import CartCard from "./CartCard";
+import { Cart, Product } from "../../../types";
 
 describe("CartCard component", () => {
   afterEach(() => {
     vi.resetAllMocks();
   });
 
-  const cart = { products: [{ productId: 0, quantity: 1 }] };
+  const cart: Cart = { products: [{ productId: 0, quantity: 1 }] };
   const setCart = vi.fn();
-  const product = {
+  const product: Product = {
     id: 0,
-    title: "string",
+    title: "Test Title",
     price: 0.1,
-    description: "string",
-    category: "string",
+    description: "Test Description",
+    category: "electronics",
     image: "https://picsum.photos/200",
+    rating: {
+      rate: 0,
+      count: 1,
+    }
   };
 
   it("renders CartCard content", () => {

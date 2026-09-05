@@ -1,13 +1,20 @@
+import { Cart, Product } from "../../../types";
 import QuantityCounter from "../../common/QuantityCounter/QuantityCounter";
 import styles from "./CartCard.module.css";
 import { useState } from "react";
 
-function CartCard({ cart, setCart, product }) {
+interface CartCardProps {
+  cart: Cart;
+  setCart: React.Dispatch<React.SetStateAction<Cart>>;
+  product: Product;
+}
+
+function CartCard({ cart, setCart, product }: CartCardProps) {
   const quantity = cart.products.find(
     (p) => p.productId === product.id,
   )?.quantity;
-  const [count, setCount] = useState(quantity);
-  const [inputVal, setInputVal] = useState(String(quantity));
+  const [count, setCount] = useState(quantity ?? 0);
+  const [inputVal, setInputVal] = useState(String(quantity ?? 0));
 
   function removeFromCart() {
     setCart({
