@@ -1,11 +1,15 @@
 import { NavLink } from "react-router";
 import { ShoppingCart, Menu } from "lucide-react";
 import styles from "./Header.module.css";
-
 import { useState } from "react";
+import { Cart } from "../../../types";
 
-function Header({ cart }) {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+interface HeaderProps {
+  cart: Cart;
+}
+
+function Header({ cart }: HeaderProps) {
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
 
   return (
     <header className={styles.header}>
