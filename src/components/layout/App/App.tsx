@@ -3,18 +3,15 @@ import Header from "../../common/Header/Header";
 import styles from "./App.module.css";
 import Footer from "../../common/Footer/Footer";
 import { useState } from "react";
+import { Cart, CartContextType } from "../../../types";
 
 function App() {
-  const [cart, setCart] = useState({
-    id: 0,
-    userId: 0,
-    products: [],
-  });
+  const [cart, setCart] = useState<Cart>({ products: [] });
 
   return (
     <div className={styles.container}>
       <Header cart={cart} />
-      <Outlet context={[cart, setCart]} />
+      <Outlet context={[cart, setCart] satisfies CartContextType} />
       <Footer />
     </div>
   );
