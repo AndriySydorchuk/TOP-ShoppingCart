@@ -38,3 +38,5 @@ export interface CartProduct {
 export interface Cart {
     products: CartProduct[]
 }
+
+export type CartContextType = [Cart, React.Dispatch<React.SetStateAction<Cart>>];

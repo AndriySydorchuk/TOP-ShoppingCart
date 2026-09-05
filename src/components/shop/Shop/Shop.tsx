@@ -1,9 +1,9 @@
 import ShopHero from "../ShopHero/ShopHero";
-import { useOutletContext } from "react-router";
 import ShopProducts from "../ShopProducts/ShopProducts";
+import { useCartContext } from "../../../hooks/useCartContext";
 
 function Shop() {
-  const [cart, setCart] = useOutletContext();
+  const [cart, setCart] = useCartContext();
 
   return (
     <section>
