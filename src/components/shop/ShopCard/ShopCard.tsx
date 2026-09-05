@@ -1,8 +1,15 @@
+import { Cart, Product } from "../../../types";
 import QuantityCounter from "../../common/QuantityCounter/QuantityCounter";
 import styles from "./ShopCard.module.css";
 import { useState } from "react";
 
-function ShopCard({ cart, setCart, product }) {
+interface ShopCardProps {
+  cart: Cart;
+  setCart: React.Dispatch<React.SetStateAction<Cart>>;
+  product: Product;
+}
+
+function ShopCard({ cart, setCart, product }: ShopCardProps) {
   const [count, setCount] = useState(1);
   const [inputVal, setInputVal] = useState("1");
   const isInCart = cart.products.some((p) => p.productId === product.id);

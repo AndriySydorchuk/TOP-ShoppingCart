@@ -3,24 +3,29 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import ShopCard from "./ShopCard";
 import userEvent from "@testing-library/user-event";
+import { Cart, Product } from "../../../types";
 
 describe("ShopCard component", () => {
   afterEach(() => {
     vi.resetAllMocks();
   });
 
-  const product = {
+  const product: Product = {
     id: 0,
-    title: "string",
+    title: "Test Title",
     price: 0.1,
-    description: "string",
-    category: "string",
+    description: "Test Description",
+    category: "electronics",
     image: "https://picsum.photos/200",
+    rating: {
+      rate: 0,
+      count: 1,
+    }
   };
 
   it("renders ShopCard content", () => {
     //cart, setCart, product
-    const cart = { products: [] };
+    const cart: Cart = { products: [{ productId: 0, quantity: 1 }] };
     const setCart = vi.fn();
 
     const { container } = render(
@@ -33,7 +38,7 @@ describe("ShopCard component", () => {
   });
 
   it("renders 'Add to Cart' btn when product is not in cart", () => {
-    const cart = { products: [] };
+    const cart: Cart = { products: [] };
     const setCart = vi.fn();
 
     render(
@@ -53,9 +58,7 @@ describe("ShopCard component", () => {
   it("adds product to the cart on 'Add to Cart' btn click", async () => {
     const user = userEvent.setup();
 
-    const cart = {
-      products: [],
-    };
+    const cart: Cart = { products: [] };
     const setCart = vi.fn();
     setCart.mockImplementation((newCart) => {
       Object.assign(cart, newCart);
@@ -76,7 +79,7 @@ describe("ShopCard component", () => {
   });
 
   it("renders 'Remove from Cart' btn when product is already in cart", () => {
-    const cart = {
+    const cart: Cart = {
       products: [
         {
           productId: 0,
@@ -103,7 +106,7 @@ describe("ShopCard component", () => {
   it("removes product from cart on 'Remove from Cart' btn click", async () => {
     const user = userEvent.setup();
 
-    const cart = {
+    const cart: Cart = {
       products: [
         {
           productId: 0,
