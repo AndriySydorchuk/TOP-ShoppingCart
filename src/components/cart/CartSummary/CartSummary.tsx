@@ -1,10 +1,17 @@
 import styles from "./CartSummary.module.css";
 import { ArrowRight, LockKeyhole } from "lucide-react";
 import { Link } from "react-router";
+import { Cart, Product } from "../../../types";
 
-function CartSummary({ cart, products }) {
+interface CartSummaryProps {
+  cart: Cart;
+  products: Product[];
+}
+
+function CartSummary({ cart, products }: CartSummaryProps) {
   const subtotal = cart.products.reduce((acc, curr) => {
     const product = products.find((p) => p.id === curr.productId);
+    if (!product) return acc;
 
     const total = product.price * curr.quantity;
 

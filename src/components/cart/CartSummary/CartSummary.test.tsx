@@ -4,11 +4,11 @@ import { MemoryRouter } from "react-router";
 import { useState } from "react";
 import userEvent from "@testing-library/user-event";
 import CartSummary from "./CartSummary";
+import { Cart, Product } from "../../../types";
 
-function getMockProps(overrides) {
+function getMockProps(overrides: Partial<CartSummaryHarnessProps> = {}): CartSummaryHarnessProps {
   return {
     cart: {
-      id: 0,
       products: [
         {
           productId: 0,
@@ -19,21 +19,30 @@ function getMockProps(overrides) {
     products: [
       {
         id: 0,
-        title: "string",
+        title: "Test Title",
         price: 0.1,
-        description: "string",
-        category: "string",
+        description: "Test Description",
+        category: "electronics",
         image: "https://picsum.photos/200",
+        rating: {
+          rate: 0,
+          count: 1,
+        }
       },
     ],
     ...overrides,
   };
 }
 
-function CartSummaryHarness(initialProps) {
-  const [cart, setCart] = useState(initialProps.cart);
+interface CartSummaryHarnessProps {
+  cart: Cart;
+  products: Product[];
+}
 
-  function updateCart(isDecrement = false) {
+function CartSummaryHarness(initialProps: CartSummaryHarnessProps) {
+  const [cart, setCart] = useState<Cart>(initialProps.cart);
+
+  function updateCart(isDecrement: boolean = false) {
     const delta = isDecrement ? -1 : 1;
 
     setCart((prevCart) => ({
@@ -96,7 +105,6 @@ describe("CartSummary component", () => {
 
     const mockProps = getMockProps({
       cart: {
-        id: 0,
         products: [
           {
             productId: 0,
