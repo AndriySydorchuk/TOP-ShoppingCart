@@ -1,10 +1,10 @@
 import styles from "./Cart.module.css";
 import EmptyCart from "../EmptyCart/EmptyCart";
 import CartContent from "../CartContent/CartContent";
-import { useOutletContext } from "react-router";
+import { useCartContext } from "../../../hooks/useCartContext";
 
 function Cart() {
-  const [cart, setCart] = useOutletContext();
+  const [cart, setCart] = useCartContext();
 
   return (
     <main className={styles.main}>
