@@ -32,7 +32,7 @@ describe("apiWrapper behaviour", () => {
     })
 
     it("throws an error when response is not ok", async () => {
-        const fetchSpy = mockFetchResponse({
+        mockFetchResponse({
             ok: false,
             status: 403,
             statusText: "Forbidden",
