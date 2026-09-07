@@ -3,7 +3,7 @@
   max-width: max-content;
   box-shadow: 0 4px 20px 0 #0f172a31;
   background-color: var(--surface-container-lowest);
-  composes: roundedMd from "../../styles/rounded.module.css";
+  composes: roundedMd from "../../../styles/rounded.module.css";
   padding: 2rem;
   display: flex;
   flex-direction: column;
@@ -70,10 +70,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  composes: roundedDf from "../../styles/rounded.module.css";
+  composes: roundedDf from "../../../styles/rounded.module.css";
   border: 0;
   gap: var(--base);
-  composes: labelSm from "../../styles/typography.module.css";
+  composes: labelSm from "../../../styles/typography.module.css";
   color: var(--on-primary);
   cursor: pointer;
   transition: transform .2s ease-in-out;

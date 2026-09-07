@@ -21,7 +21,7 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  composes: roundedXl from "../../styles/rounded.module.css";
+  composes: roundedXl from "../../../styles/rounded.module.css";
   padding: var(--stack-sm);
 }
 
@@ -36,7 +36,7 @@
   align-items: center;
   justify-content: center;
   background-color: var(--secondary-container);
-  composes: roundedFull from "../../styles/rounded.module.css";
+  composes: roundedFull from "../../../styles/rounded.module.css";
   margin-bottom: var(--stack-sm);
 }
 
@@ -48,12 +48,12 @@
 
 .title {
   color: var(--on-surface);
-  composes: headlineMd from "../../styles/typography.module.css";
+  composes: headlineMd from "../../../styles/typography.module.css";
 }
 
 .text {
   color: var(--on-surface-variant);
-  composes: bodyMd from "../../styles/typography.module.css";
+  composes: bodyMd from "../../../styles/typography.module.css";
 }
 
 .textDesktop {

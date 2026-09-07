@@ -3,7 +3,7 @@
   gap: calc(var(--gutter) * 2);
   background-color: var(--surface-container-lowest);
   box-shadow: 0 4px 20px 0 #0f172a31;
-  composes: roundedMd from "../../styles/rounded.module.css";
+  composes: roundedMd from "../../../styles/rounded.module.css";
   padding: var(--stack-md);
   max-height: min-content;
 }
@@ -62,7 +62,7 @@
 }
 
 .removeBtn {
-  composes: bodyMd from "../../styles/typography.module.css";
+  composes: bodyMd from "../../../styles/typography.module.css";
   font-weight: bold;
   border: 0;
   background-color: transparent;

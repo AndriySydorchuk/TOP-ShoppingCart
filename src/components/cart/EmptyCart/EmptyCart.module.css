@@ -9,7 +9,7 @@
 .iconWrapper {
   padding: 2rem;
   background-color: var(--surface-container-low);
-  composes: roundedFull from "../../styles/rounded.module.css";
+  composes: roundedFull from "../../../styles/rounded.module.css";
 }
 
 .icon {
@@ -45,8 +45,8 @@
   color: var(--on-primary);
   border: 0;
   cursor: pointer;
-  composes: roundedDf from "../../styles/rounded.module.css";
-  composes: labelSm from "../../styles/typography.module.css";
+  composes: roundedDf from "../../../styles/rounded.module.css";
+  composes: labelSm from "../../../styles/typography.module.css";
   transition: transform .2s ease-in-out;
   will-change: transform;
 }

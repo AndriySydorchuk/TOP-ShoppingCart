@@ -1,5 +1,5 @@
 .container {
-  composes: roundedMd from "../../styles/rounded.module.css";
+  composes: roundedMd from "../../../styles/rounded.module.css";
   background-color: var(--surface);
   box-shadow: 0 4px 20px 0 #0f172a31;
   max-height: min-content;
@@ -10,7 +10,7 @@
 }
 
 .title {
-  composes: headlineMd from "../../styles/typography.module.css";
+  composes: headlineMd from "../../../styles/typography.module.css";
   color: var(--on-surface);
 }
 
@@ -27,7 +27,7 @@
   text-transform: capitalize;
   padding: .5rem .75rem;
   text-wrap: nowrap;
-  composes: roundedDf from "../../styles/rounded.module.css";
+  composes: roundedDf from "../../../styles/rounded.module.css";
   transition: background-color .2s ease-in-out, color .2s ease-in-out;
 }
 

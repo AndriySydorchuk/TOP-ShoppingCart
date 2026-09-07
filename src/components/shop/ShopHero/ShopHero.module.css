@@ -7,14 +7,14 @@
 }
 
 .title {
-  composes: displayLg from "../../styles/typography.module.css";
+  composes: displayLg from "../../../styles/typography.module.css";
   color: var(--on-surface);
   margin-bottom: var(--base);
   text-align: center;
 }
 
 .text {
-  composes: bodyLg from "../../styles/typography.module.css";
+  composes: bodyLg from "../../../styles/typography.module.css";
   color: var(--on-surface-variant);
   max-width: 60%;
   text-align: center;

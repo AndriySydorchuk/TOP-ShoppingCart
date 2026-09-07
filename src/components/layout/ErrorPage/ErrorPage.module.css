@@ -18,20 +18,20 @@
 
 .status {
   color: var(--primary);
-  composes: displayLg from "../../styles/typography.module.css";
+  composes: displayLg from "../../../styles/typography.module.css";
   margin-bottom: 12px;
 }
 
 .title {
   color: var(--on-surface);
-  composes: headlineMd from "../../styles/typography.module.css";
+  composes: headlineMd from "../../../styles/typography.module.css";
   text-transform: capitalize;
 }
 
 .description {
   text-align: center;
   color: var(--on-surface-variant);
-  composes: bodyLg from "../../styles/typography.module.css";
+  composes: bodyLg from "../../../styles/typography.module.css";
   max-width: 50%;
 }
 
@@ -49,8 +49,8 @@
   gap: var(--base);
   padding: 1rem 2rem;
   cursor: pointer;
-  composes: roundedDf from "../../styles/rounded.module.css";
-  composes: labelSm from "../../styles/typography.module.css";
+  composes: roundedDf from "../../../styles/rounded.module.css";
+  composes: labelSm from "../../../styles/typography.module.css";
   transition: transform .2s ease-in-out;
   will-change: transform;
   text-decoration: none;

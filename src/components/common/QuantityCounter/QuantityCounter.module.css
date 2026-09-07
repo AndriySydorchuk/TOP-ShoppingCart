@@ -1,7 +1,7 @@
 .countBox {
   display: flex;
   background-color: var(--background);
-  composes: roundedDf from "../../styles/rounded.module.css";
+  composes: roundedDf from "../../../styles/rounded.module.css";
   outline: 1px solid var(--outline-variant);
 }
 

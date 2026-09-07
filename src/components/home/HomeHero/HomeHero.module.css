@@ -15,7 +15,7 @@
       rgba(255, 255, 255, 0.8) 0%,
       rgba(255, 255, 255, 0) 45%
     ),
-    url("../../assets/hero.jpg");
+    url("../../../assets/hero.jpg");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
@@ -43,7 +43,7 @@
 
 .text {
   max-width: 40%;
-  composes: bodyLg from "../../styles/typography.module.css";
+  composes: bodyLg from "../../../styles/typography.module.css";
   color: var(--on-surface-variant);
 }
 
@@ -54,10 +54,10 @@
   padding: 1rem 2rem;
   display: flex;
   align-items: center;
-  composes: roundedDf from "../../styles/rounded.module.css";
+  composes: roundedDf from "../../../styles/rounded.module.css";
   border: 0;
   gap: var(--base);
-  composes: labelSm from "../../styles/typography.module.css";
+  composes: labelSm from "../../../styles/typography.module.css";
   color: var(--on-primary);
   cursor: pointer;
   transition: transform .2s ease-in-out;
@@ -84,7 +84,7 @@
     margin-top: var(--stack-md);
     background-image:
       linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)),
-      url("../../assets/hero-mobile.jpg");
+      url("../../../assets/hero-mobile.jpg");
     border-radius: 1rem;
   }
 

@@ -20,7 +20,7 @@
 }
 
 .title {
-  composes: displayLg from "../../styles/typography.module.css";
+  composes: displayLg from "../../../styles/typography.module.css";
   color: var(--primary);
   user-select: none;
 }
@@ -63,7 +63,7 @@
   right: -4px;
   background-color: var(--primary);
   color: var(--on-primary);
-  composes: roundedFull from "../../styles/rounded.module.css";
+  composes: roundedFull from "../../../styles/rounded.module.css";
   font-size: 10px;
   font-weight: bold;
   width: 16px;
@@ -74,7 +74,7 @@
 }
 
 .active {
-  composes: bodyMd from "../../styles/typography.module.css";
+  composes: bodyMd from "../../../styles/typography.module.css";
   color: var(--primary);
   font-weight: bold;
   position: relative;

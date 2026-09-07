@@ -12,7 +12,7 @@
 }
 
 .title {
-  composes: headlineMd from "../../styles/typography.module.css";
+  composes: headlineMd from "../../../styles/typography.module.css";
 }
 
 .viewAllLink {
@@ -20,7 +20,7 @@
   align-items: center;
   gap: 4px;
   text-decoration: none;
-  composes: labelSm from "../../styles/typography.module.css";
+  composes: labelSm from "../../../styles/typography.module.css";
   color: var(--primary);
   transition: transform .2s ease-in-out;
   will-change: transform;
@@ -39,7 +39,7 @@
 .card {
   position: relative;
   overflow: hidden;
-  composes: roundedXl from "../../styles/rounded.module.css";
+  composes: roundedXl from "../../../styles/rounded.module.css";
 }
 
 .card::after {
@@ -72,7 +72,7 @@
 }
 
 .cardTitle {
-  composes: headlineMd from "../../styles/typography.module.css";
+  composes: headlineMd from "../../../styles/typography.module.css";
 }
 
 .cardCaption {

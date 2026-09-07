@@ -24,7 +24,7 @@
 }
 
 .heroText {
-  composes: bodyLg from "../../styles/typography.module.css";
+  composes: bodyLg from "../../../styles/typography.module.css";
   color: var(--on-surface-variant);
 }
 
